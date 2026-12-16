@@ -18,10 +18,6 @@ git clone https://github.com/Lightbridge-KS/qmstrace.git
 cd qmstrace
 ```
 
-!!! note "A private repository"
-
-    The repository is private. This step needs read access to it.
-
 ## Meet the example project
 
 qmstrace's own tests read a miniature project in `tests/fixtures/mini/`. It has what a real

@@ -4,8 +4,8 @@ Trusted, synchronous C# and Razor extractors for `qmstrace.plugin_api.v1`.
 Requires Python 3.13+ and qmstrace 0.4.0+ with API v1 support. This package owns the
 `csharp-file` and `xunit` extractor names and both tree-sitter dependencies.
 
-Download the host and plugin wheels from their private GitHub draft/published releases
-as authorized. Install published wheels together:
+Download the host and plugin wheels from their published GitHub releases. Install them
+together:
 
 ```sh
 uv tool install --with ./qmstrace_lang_csharp-0.1.0-py3-none-any.whl ./qmstrace-0.4.0-py3-none-any.whl

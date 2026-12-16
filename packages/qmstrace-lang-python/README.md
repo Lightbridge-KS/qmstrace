@@ -5,7 +5,7 @@ Requires Python 3.13+ and qmstrace 0.4.0+ with API v1 support. This package owns
 `python-module` and `pytest` extractor names. It uses standard-library `ast`; it does not
 import scanned source or require pytest at runtime.
 
-After publication, download both wheels from the private GitHub releases and install into
+After publication, download both wheels from their GitHub releases and install into
 one tool environment:
 
 ```sh

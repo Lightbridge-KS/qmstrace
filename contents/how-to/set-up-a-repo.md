@@ -7,8 +7,8 @@
     an existing ledger; setup preserves an existing configuration.
 
 1. Install the host and the required Python or C# provider into the same tool environment
-   using the [release-wheel installation guide](install.md). The private repository requires
-   read access. Python is explicitly installed even when it is the default starter language.
+   using the [release-wheel installation guide](install.md). Python is explicitly installed
+   even when it is the default starter language.
 
     Keep the host/plugin wheels, dependency constraints and Python runtime version as the
     installation pins. After changing versions, run `qmstrace init` in each traced repo so

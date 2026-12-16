@@ -43,6 +43,12 @@ nothing is published to a package index.
 5. **Move `main` on**, in a pull request: `version = "X.Y+1.0.dev0"` and `uv lock`, so a
    build from `main` never claims a released number.
 
+**A language plugin** is released the same way, from its own manifest. The tag is
+`qmstrace-lang-python-vX.Y.Z` or `qmstrace-lang-csharp-vX.Y.Z`; the version and the notes come
+from `packages/<plugin>/pyproject.toml` and `packages/<plugin>/CHANGELOG.md`, and the workflow
+drafts one release per tag with that plugin's wheel. A host release that needs a new plugin
+version pushes each tag; the tags may sit on the same commit.
+
 **A patch from `main`.** When everything on `main` since the last release may ship —
 `git log vX.Y.Z..main` lists it — a patch is cut from `main` with the same steps: step 1
 sets `X.Y.Z+1` over the `.dev0` version, and step 5 sets that `.dev0` version back. When
