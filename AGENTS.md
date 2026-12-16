@@ -87,7 +87,7 @@ Conventional Commits. **GitHub Flow from the first engine slice on**: a branch a
 pull request per milestone, with the dry gate green — format, lint, types, tests. A reviewed
 pull request is what this product calls a verification record. **Docs-only changes to
 `docs/` may still go straight to `main`** — never `contents/`: the manual is published, so it
-goes through a pull request. Commit only when asked. The remote is a private repository.
+goes through a pull request. Commit only when asked. The remote is a public repository.
 
 <!-- qmstrace:begin — generated; edit qmstrace.toml, not this block -->
 This repo is traced for project **QMT**; subjects: qmstrace (QMT).

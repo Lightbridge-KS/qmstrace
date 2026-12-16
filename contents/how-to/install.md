@@ -7,7 +7,7 @@
 
 ## Download and install
 
-Prerequisites: Python 3.13+, uv, and authenticated GitHub CLI access to the private repository.
+Prerequisites: Python 3.13+, uv, and the GitHub CLI, signed in.
 Run these commands in a download folder. Release availability depends on human publication;
 preparing a version or running CI does not publish it.
 

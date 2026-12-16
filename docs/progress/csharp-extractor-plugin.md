@@ -82,7 +82,7 @@ prove the update mechanism; they are not historical release evidence.
 - [ ] Run the release workflow on authorized annotated tags after the remaining gates and human review.
 
 Publication and consumer installation are separate operations. The release workflow only
-drafts private GitHub releases; it does not publish to a package index.
+drafts GitHub releases; it does not publish to a package index.
 
 ## Verification — 2026-11-02
 
