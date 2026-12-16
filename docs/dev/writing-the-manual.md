@@ -1,5 +1,5 @@
 ---
-summary: How the user manual in contents/ is written and built — Diátaxis, a TL;DR on every page, reference framed around goldens and fixtures that tests own, the friction rule that turns a caveat into a ux issue, and the Zensical build that Netlify publishes.
+summary: How the user manual in contents/ is written and built — Diátaxis, a TL;DR on every page, reference framed around goldens and fixtures that tests own, tutorials that replay the example projects (a pinned submodule), the friction rule that turns a caveat into a ux issue, and the Zensical build that Netlify publishes.
 read_when:
   - adding or changing a page under contents/, or changing what a command prints
   - finishing a milestone — it ships its manual pages
@@ -56,6 +56,7 @@ What qmstrace prints is included, never retyped. `pymdownx.snippets` includes fi
 | a command's help, the exit codes | `cli/golden/help.txt`, `help-<command>.txt` | `tests/cli/test_help.py` |
 | the findings table | `manual/findings.md` | `tests/meta/test_manual.py`, from `core/findings.py` |
 | a configuration example | `fixtures/mini/**` | the tests that parse the fixture project |
+| a tutorial's files and its output | `fixtures/examples/<example>/**` | the examples repo's `verify.py`, at the submodule's pin |
 
 ```markdown
 ``` text
@@ -64,8 +65,37 @@ What qmstrace prints is included, never retyped. `pymdownx.snippets` includes fi
 ```
 
 Regenerate after an intended change with `QMSTRACE_REGOLD=1 just test`, and read the diff.
+`contents/` is outside the formatter (`extend-exclude` in `pyproject.toml`): it would respace
+an include inside a Python fence into text that includes nothing, and a test fails on any
+line that only looks like an include.
 **A changed golden means re-reading the prose around it:** `rg <golden-name> contents/` finds
 every page that frames it.
+
+## Fixtures test; examples teach
+
+A fixture under `tests/fixtures/mini/`, `split/` or `cases/` exists to trigger findings: it
+holds an ignored file, a gap left on purpose, one of every violation. A page that teaches from
+it has to explain those away. A tutorial therefore reads an **example project** instead — a
+small working repo that shows the happy path.
+
+The example projects live in their own public repository,
+[qmstrace-examples](https://github.com/Lightbridge-KS/qmstrace-examples), checked out here as
+a Git submodule at `tests/fixtures/examples/` (`just sync` fetches it). Two checks, in two
+places:
+
+- **There**, `verify.py` replays each example step by step with the qmstrace release that
+  its `pins.toml` names, and compares every output with `expected/`. A tutorial page is that
+  replay, written out: a section for each step the page teaches, each output included from
+  `expected/`.
+- **Here**, `tests/meta/test_examples.py` runs the engine under test over each finished
+  example and judges the exit code only. A change that breaks an example shows before a
+  release, without tying this repo's tests to another release's wording.
+
+To change an example: change it in the examples repo, run `python verify.py --regold` there,
+read the diff, and move the submodule here in the pull request that changes the page. The
+pin moves to a new qmstrace release only after that release is published. The first pin, 0.4.0,
+is the one exception: it was set while that release was prepared, and the examples
+repository's own checks wait for its publication.
 
 ## Build and publish
 
@@ -81,4 +111,4 @@ and skips a build when nothing the manual reads has changed.
 
 `contents/` is published, so a change to it always goes through a pull request, never straight
 to `main`. Nothing project-specific is ever written there: examples come from the fixture
-project.
+project or from the example projects.

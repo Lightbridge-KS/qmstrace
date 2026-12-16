@@ -17,6 +17,7 @@ copyright = "Copyright &copy; 2026 Kittipos S. (Lightbridge-KS) · MIT License"
 nav = [
   { "Home" = "index.md" },
   { "Tutorials" = [
+    { "Your first thread" = "tutorials/your-first-thread.md" },
     { "A first look" = "tutorials/first-look.md" },
   ] },
   { "How-to guides" = [

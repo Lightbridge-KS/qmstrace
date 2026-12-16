@@ -165,6 +165,8 @@ tests/
   fixtures/mini/         the hand-made miniature project, plain files
   fixtures/split/        the same project in the layout of ADR-0001 — a traced ledger holding the
                          documents, product repos holding code and tests (M10·0)
+  fixtures/examples/     the example projects the manual's tutorials include — a Git submodule
+                         of qmstrace-examples; gated by exit code in meta/test_examples.py
   conftest.py            project (the fixture project as real Git repos) · split (fixtures/split,
                          likewise) · alone (one repo as a pipeline checks it out) · make_repo ·
                          git_env (a scrubbed environment)

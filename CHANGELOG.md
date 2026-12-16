@@ -6,6 +6,13 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The user manual gains the tutorial *Your first thread*: from a repo with code and tests to
+  one complete thread, a passing gate and a test verdict. Its files and its output are
+  included from [qmstrace-examples](https://github.com/Lightbridge-KS/qmstrace-examples),
+  a repository of example projects whose output is checked against a pinned release.
+
 ## [0.4.0] - 2026-11-02
 
 ### Changed
