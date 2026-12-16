@@ -206,8 +206,8 @@ Install a plugin with the host via `uv tool install --with`, never into an unrel
 
 Host tags retain `vX.Y.Z`; plugin tags use `qmstrace-lang-csharp-vX.Y.Z`. Each package's
 manifest owns its version; CI checks the corresponding tag, gates that tree and drafts its
-release from its own changelog. Human publication remains separate. Private GitHub wheels
-remain the distribution channel; no package index is added.
+release from its own changelog. Human publication remains separate. Wheels attached to
+GitHub releases remain the distribution channel; no package index is added.
 
 Markdown, change requests and JUnit/TRX readers stay in the
 host. New-framework report normalization and new-language onboarding are separate work.

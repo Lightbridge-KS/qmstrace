@@ -19,7 +19,7 @@ points at evidence that stays in its home system.
 ## Use it
 
 The 0.4.0 host and 0.1.0 Python/C# plugins are prepared as separate release wheels. Installation
-requires read access to this private repository and human publication of the selected releases.
+requires human publication of the selected releases.
 After downloading the host and desired plugin wheels from their respective GitHub releases:
 
 ```sh

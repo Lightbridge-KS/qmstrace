@@ -1364,15 +1364,18 @@ the stand-in's defects returns ([scenario catalogue](../tests/scenario-catalogue
 
 ## Deferred
 
-- **A public repository.** The code is MIT-licensed (`LICENSE`); the repository stays private
-  until a review clears its history and content:
-  - the full Git history scanned for secrets, home paths, machine names and other projects'
-    data, not only the staged changes the commit hook scans;
-  - third-party text: `docs/references/` (an ISO/IEC 29110 cheat sheet, paraphrased) and
-    any quoted standard text in `docs/`;
-  - ownership of the code confirmed before it is published;
-  - then: the manual's `repo_url` in `zensical.toml`, the *private* wording in the README,
-    *Set up a repo*, *A first look* and the release notes, and whether to publish to PyPI.
+- **A public repository.** The code is MIT-licensed (`LICENSE`) and the repository is public.
+  The *private* wording is gone from the README, the manual, both plugin READMEs and the
+  design and release docs, and the manual's `repo_url` is set in `zensical.toml`. The review
+  of history and content stands as follows:
+  - verified 2026-12-15, over every ref: `gitleaks git --redact` on the full history reports
+    no leak, and no commit adds a home path, a machine name or a site network address
+    (`git log --all -G` per pattern; the one `/Users/` match is a test measure's own text
+    in `docs/tests/beacon-dotnet.md`);
+  - not recorded: a review of third-party text — `docs/references/` (an ISO/IEC 29110 cheat
+    sheet, paraphrased) and any quoted standard text in `docs/`;
+  - not recorded: ownership of the code confirmed;
+  - open: whether to publish to PyPI.
 - **Slice 2, the ledger.**
   - Design: event shape, states for non-document work products, the signature loop, the
     recorded inspection basis, cross-repo questions.

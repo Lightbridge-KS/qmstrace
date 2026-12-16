@@ -33,7 +33,7 @@ jobs:
         env:
           PACKAGE: ${{ steps.release.outputs.package }}
         run: uv build --package "$PACKAGE" --wheel --no-sources
-      - name: Draft private GitHub release
+      - name: Draft GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           PACKAGE: ${{ steps.release.outputs.package }}
