@@ -1,5 +1,5 @@
 ---
-summary: Python plugin migration preparation is active; CR-008 is accepted; the dry gate and macOS/Linux installed-wheel checks pass, with native Windows candidate verification pending. C# plugin merged in PR 77 with passing platform CI. Host 0.4.0 and language releases remain unpublished.
+summary: The examples repo and the manual's journey are in progress — slice 1, the first example and its tutorial. Python plugin migration preparation is active; CR-008 is accepted; the dry gate and macOS/Linux installed-wheel checks pass, with native Windows candidate verification pending. C# plugin merged in PR 77 with passing platform CI. Host 0.4.0 and language releases remain unpublished.
 read_when:
   - starting a session in this repo — read this first
   - planning or finishing a milestone, or checking whether slice 1 is done
@@ -7,6 +7,9 @@ read_when:
 ---
 
 # qmstrace — progress
+
+**Current work, 2026-12-15:** [the examples and the manual's journey](#in-progress--the-examples-and-the-manuals-journey)
+— slice 1 is in review. Host 0.4.0 and the plugin releases are still unpublished.
 
 **Current work, 2026-11-02:** [Python extractor plugin](python-extractor-plugin.md) —
 implementation is under accepted CR-008. The dry gate passes 1,565 tests, and macOS/Linux
@@ -26,6 +29,49 @@ release refresh merged as PR #72 (`e093903`). The rebuilt `v0.2.0` release was p
 at that verified merge commit. PR #73 (`bebf1f1`) advances `main` to `0.3.0.dev0`; M11 · mentions
 remains later. Commit hashes locate work. Verification claims refer to checks
 that were actually run.
+
+## In progress — the examples and the manual's journey
+
+**The finding.** A first-run walk in an empty repo, 2026-12-15: the manual is strong on
+reference and weak on the newcomer's path. Its one tutorial ran `status` on a test fixture
+inside a clone of the engine; no page took a repo to one complete thread; after `init`,
+nothing showed what a requirement looks like.
+
+**The decisions.**
+- *Fixtures test; examples teach.* The example projects live in a public repository of their
+  own, [qmstrace-examples](https://github.com/Lightbridge-KS/qmstrace-examples), one product
+  (Tasks, a to-do service) told in four steps. Rejected: teaching from `tests/fixtures/`,
+  whose projects exist to trigger findings.
+- *One repository of folders*, not one repository per example repo. A spike showed that a
+  namespaced baseline tag freezes one example's items and leaves its neighbour's alone, and
+  that the change guard (V10) fires inside a folder.
+- *The examples check their own output* against a published release named in `pins.toml`;
+  this repo reads them as a submodule at `tests/fixtures/examples/` and gates them by exit
+  code only. How: [writing the manual](../dev/writing-the-manual.md#fixtures-test-examples-teach).
+
+- [ ] **Slice 1** — the examples repository, `01-first-thread`, and the tutorial *Your first
+  thread* that replays it.
+  - [x] The examples repository: `01-first-thread` (`start/`, `finished/`, `expected/`),
+    `verify.py`, `pins.toml`. Verified against a 0.4.0 checkout: the replay passes; three
+    mutations in a disposable copy are caught (no title check, store before check, no
+    `Implements:` line).
+  - [x] The submodule, `tests/meta/test_examples.py`, the tutorial page.
+  - [ ] The examples repository's own CI passes. It installs the pinned release, so it waits
+    for 0.4.0 and the Python plugin 0.1.0 to be published.
+  - [ ] The tutorial followed by hand with the published release installed.
+- [ ] `02-csharp` — the same thread in C#.
+- [ ] `03-project` — a ledger and two product repos.
+- [ ] `04-change-control` — a baseline, a frozen item, a change request, suspects.
+- [ ] The manual's shape follows the reader's path: start here, a guide, recipes; reference
+  and explanation as they are.
+
+**Open questions.**
+- Does the published manual build from `main` or from the latest release? Today it builds
+  from `main`, so between a version's preparation and its publication the install page
+  names wheels that cannot be downloaded.
+- First-run findings, not yet filed as issues: `init` names the subject `product`/`PROD`
+  without printing it; a repo with no requirement gets no next move; no command starts a
+  ledger; installing takes three downloads.
 
 ## In progress — 0.4.0 development version
 

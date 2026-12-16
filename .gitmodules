@@ -1,0 +1,3 @@
+[submodule "tests/fixtures/examples"]
+	path = tests/fixtures/examples
+	url = https://github.com/Lightbridge-KS/qmstrace-examples

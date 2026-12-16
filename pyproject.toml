@@ -41,7 +41,9 @@ docs = [
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-extend-exclude = ["tests/fixtures"]  # product repos for the engine to read, not our code
+# tests/fixtures: product repos for the engine to read, not our code. contents: the formatter
+# rewrites a file include inside a Python fence (`--8<-- "x"`) into text that includes nothing.
+extend-exclude = ["tests/fixtures", "contents"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "BLE", "SIM", "RUF", "TID"]
