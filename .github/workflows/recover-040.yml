@@ -1,0 +1,95 @@
+name: Draft the three verified 0.4.0 release artifacts
+
+on:
+  push:
+    branches: [codex/recover-drafts-040]
+    paths: [.github/workflows/recover-040.yml]
+
+# The original tag workflows ran all five gates. Their checkout replaced
+# each runner's tag ref with a commit. Recover only the verified artifacts.
+permissions:
+  actions: read
+  contents: write
+
+concurrency: recover-qmstrace-040
+
+jobs:
+  drafts:
+    if: github.repository == 'Lightbridge-KS/qmstrace'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RELEASE_COMMIT: cd3ea5971a1f34cab761f976f8c8ff68430072f6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.RELEASE_COMMIT }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify all tags, notes and CI wheels before creating any draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+
+          verify() {
+            local tag="$1" object="$2" run="$3" digest="$4" dir="$RUNNER_TEMP/$1"
+            local ref="refs/tags/$tag" package version wheel
+            test "$(git cat-file -t "$ref")" = tag
+            test "$(git rev-parse "$ref")" = "$object"
+            test "$(git rev-parse "$ref^{commit}")" = "$RELEASE_COMMIT"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.sha')" = "$object"
+            mkdir "$dir"
+            python3 scripts/release_metadata.py "$tag" --notes "$dir/notes.md" --output "$dir/metadata.txt"
+            package=$(sed -n 's/^package=//p' "$dir/metadata.txt")
+            version=$(sed -n 's/^version=//p' "$dir/metadata.txt")
+            wheel=$(sed -n 's/^wheel=//p' "$dir/metadata.txt")
+            test -n "$package"
+            test -n "$version"
+            test -n "$wheel"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.head_sha, .head_branch, .event] | join(" ")')" = "$RELEASE_COMMIT $tag push"
+            gh run download "$run" --name plugin-compatibility-ubuntu-latest --dir "$dir/artifacts"
+            test "$(sha256sum "$dir/artifacts/$wheel" | cut -d ' ' -f 1)" = "$digest"
+            printf '%s %s' "$package" "$version" > "$dir/title"
+            printf '%s' "$wheel" > "$dir/wheel"
+          }
+
+          verify v0.4.0 2a9401a8f1320376fc3b9d84643e0916ec5b1a29 50811324965 425f9976e9cab9eae475bc13fa80f3dbfaf827be9ab93fdc1a559978e38751e5
+          verify qmstrace-lang-python-v0.1.0 6e89b2de6d0f97802cb2a5e93bf79f4d915fce34 50811332012 ea447e8416bc5efa1d19069fe93daae6a7ed14800c4a1dc017bf5ab32fa4bbfc
+          verify qmstrace-lang-csharp-v0.1.0 b639269765e0a10d07073f89fe4dfaad2259b3f4 50811337593 451eb9ed1532eb56092cd8a2bb14995b1e1593bbd147b812b71ec5c1fa3d02ba
+
+      - name: Create drafts only and leave existing releases untouched
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/existing"
+          for tag in v0.4.0 qmstrace-lang-python-v0.1.0 qmstrace-lang-csharp-v0.1.0; do
+            dir="$RUNNER_TEMP/$tag"
+            wheel=$(cat "$dir/wheel")
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.sha')" = "$(git rev-parse "refs/tags/$tag")"
+            # Creating a draft and uploading its wheel are separate API calls.
+            # A retry may skip only an intact draft with the exact artifact.
+            existing=$(jq -c --arg tag "$tag" '[.[][] | select(.tag_name == $tag)]' "$RUNNER_TEMP/existing")
+            if [[ "$existing" != "[]" ]]; then
+              digest=$(sha256sum "$dir/artifacts/$wheel" | cut -d ' ' -f 1)
+              if ! jq -e --arg wheel "$wheel" --arg digest "sha256:$digest" '
+                length == 1 and .[0].draft == true and
+                (.[0].assets | length == 1 and .[0].name == $wheel and
+                 .[0].state == "uploaded" and .[0].digest == $digest)
+              ' <<< "$existing" > /dev/null; then
+                echo "::error::Expected a single draft for $tag with the verified $wheel. Inspect the existing release."
+                exit 1
+              fi
+              echo "Verified existing draft for $tag. Skipping."
+              continue
+            fi
+            gh release create "$tag" --draft --verify-tag --target "$RELEASE_COMMIT" \
+              --title "$(cat "$dir/title")" --notes-file "$dir/notes.md" \
+              "$dir/artifacts/$wheel"
+          done
