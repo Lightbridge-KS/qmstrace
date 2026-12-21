@@ -10,8 +10,9 @@
 
 Use `qmstrace plugins --json` for `qmstrace.cli/2` data. The result lists distributions,
 versions, declared extractor names, API majors, parser dependencies and admission problems.
-An unrelated rejected provider does not block inspection or a Python assessment. Selecting
-an absent, rejected or ambiguous extractor refuses assessment with exit 2.
+An unrelated rejected provider does not block inspection or assessment. Selecting
+an absent, rejected or ambiguous extractor stops assessment with exit 2.
 
-C# needs `qmstrace-lang-csharp` in the same environment as the host. See
-[installation](../../how-to/install.md) for paired-wheel installation.
+The host includes Markdown. Python and pytest require `qmstrace-lang-python`.
+C#, Razor and xUnit require `qmstrace-lang-csharp`. See
+[installation](../../how-to/install.md) for installing one or both in the host environment.

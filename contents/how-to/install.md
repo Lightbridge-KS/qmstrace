@@ -1,30 +1,65 @@
 # Install and pin extraction packages
 
 !!! abstract "TL;DR"
-    Only Markdown ships in the host. Python and C# each require a separate wheel in the same tool
-    environment. Keep the selected wheels, exact dependency constraints and Python version with
-    assessment evidence. The examples below target the prepared 0.4.0/0.1.0 release pair.
+
+    The host includes Markdown extraction. Install a plugin for each language the
+    project uses in the same tool environment. Run `qmstrace plugins` to inspect
+    the installation. Keep the selected wheels, constraints and Python version
+    with the assessment evidence.
 
 ## Download and install
 
-Prerequisites: Python 3.13+, uv, and the GitHub CLI, signed in.
-Run these commands in a download folder. Release availability depends on human publication;
-preparing a version or running CI does not publish it.
+Use Python 3.13, uv and an authenticated GitHub CLI. Start in an empty download
+directory after the selected releases are published. Download the host first.
 
 ```sh
 gh release download v0.4.0 --repo Lightbridge-KS/qmstrace --pattern 'qmstrace-*.whl'
+```
+
+Choose **one** of the four options. Include every plugin to keep when upgrading.
+
+**Python and pytest**
+
+```sh
+gh release download qmstrace-lang-python-v0.1.0 --repo Lightbridge-KS/qmstrace --pattern 'qmstrace_lang_python-*.whl'
+uv tool install --python 3.13 --with ./qmstrace_lang_python-0.1.0-py3-none-any.whl ./qmstrace-0.4.0-py3-none-any.whl
+```
+
+**C#, Razor and xUnit**
+
+```sh
+gh release download qmstrace-lang-csharp-v0.1.0 --repo Lightbridge-KS/qmstrace --pattern 'qmstrace_lang_csharp-*.whl'
+uv tool install --python 3.13 --with ./qmstrace_lang_csharp-0.1.0-py3-none-any.whl ./qmstrace-0.4.0-py3-none-any.whl
+```
+
+**Both languages**
+
+```sh
 gh release download qmstrace-lang-python-v0.1.0 --repo Lightbridge-KS/qmstrace --pattern 'qmstrace_lang_python-*.whl'
 gh release download qmstrace-lang-csharp-v0.1.0 --repo Lightbridge-KS/qmstrace --pattern 'qmstrace_lang_csharp-*.whl'
-uv tool install --with ./qmstrace_lang_python-0.1.0-py3-none-any.whl --with ./qmstrace_lang_csharp-0.1.0-py3-none-any.whl ./qmstrace-0.4.0-py3-none-any.whl
+uv tool install --python 3.13 --with ./qmstrace_lang_python-0.1.0-py3-none-any.whl --with ./qmstrace_lang_csharp-0.1.0-py3-none-any.whl ./qmstrace-0.4.0-py3-none-any.whl
+```
+
+**Markdown only**
+
+```sh
+uv tool install --python 3.13 ./qmstrace-0.4.0-py3-none-any.whl
+```
+
+## Check the installation
+
+Ensure the directory printed by `uv tool dir --bin` is on `PATH`. Then check
+the version and registered providers.
+
+```sh
+qmstrace --version
 qmstrace plugins
 ```
 
-The extra wheel must be in the **host's** tool environment. Installing it in a separate
-project environment has no effect on this command. An existing tool installation may need
-`--force` to replace it. A host-only installation omits `--with`; Python and C# configurations then
-refuse assessment, and their setup refuses before writing files. Default starter selection
-still chooses Python, so it also requires the Python provider. For a single language, supply
-only that language wheel with `--with`.
+Installing a plugin in a separate project environment cannot make it available to the
+host. A missing required provider stops assessment and starter setup. In an empty directory
+`qmstrace init` selects Python. Install the Python plugin for that workflow.
+Use [setup instructions](set-up-a-repo.md) to refresh guidance and preserve local edits.
 
 ## Reproduce, upgrade and roll back
 

@@ -234,8 +234,9 @@ The architecture, uv workspace and explicit installation choices are accepted. T
 [tracker](../progress/csharp-extractor-plugin.md) owns implementation state and verification.
 CR-007 is accepted and recorded in the configured ledger. The
 [historical proposal](../progress/csharp-plugin-change-request.md) records its impact analysis.
-The tracker records passing local dry gates and macOS/Linux installed-wheel evidence;
-native Windows and historical released API-v1 combinations remain unverified.
+The [C#](../progress/csharp-extractor-plugin.md) and [Python](../progress/python-extractor-plugin.md)
+records include installed-wheel CI on Linux, macOS and Windows, plus the Windows
+distinct-drive checks. Historical released API v1 combinations remain unverified.
 A workspace lockfile tests one combination; it cannot establish compatibility across releases.
 
 

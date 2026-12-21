@@ -6,36 +6,56 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
-## [0.4.0] - 2026-11-02
+## [0.4.0] - 2026-12-21
 
-### Changed
-
-- Python module and pytest extraction now require explicitly installed qmstrace-lang-python.
-  Existing extractor names remain; legacy internal Python extraction import paths are removed.
-  Default Python setup refuses before writes when its provider is missing.
-
-
-### Added
-
-- Stable `qmstrace.plugin_api.v1` for trusted, independently versioned extraction packages.
-  Manifest admission precedes lazy handler import. Missing, incompatible or ambiguous
-  required providers refuse assessment; plugin faults identify their provider and exit 3.
-- `qmstrace plugins` text/JSON inspection without a traced repository or handler imports.
-- Additive toolchain metadata in assessment/table JSON records host, runtime, used providers,
-  extraction API and parser versions. Ordinary assessment text retains its existing format.
-
-### Changed
-
-- C# and Razor extraction moves to the separately versioned `qmstrace-lang-csharp` package.
-  The host no longer installs tree-sitter. Existing trace configuration, markers, IDs, digests
-  and TRX matching remain compatible when the plugin is installed.
+**Upgrading from 0.3.0?** Install the host and the language plugins used by the
+project in the same tool environment. The host includes Markdown extraction.
+Python and C# extraction now ship separately.
 
 ### Migration
 
-- Install both release wheels in the same environment with `uv tool install --with`.
-  Host-only installations support Python and Markdown. C# initialization refuses before any
-  write when its compatible provider is absent. See the installation manual for exact pins,
-  dependency constraints, upgrade and rollback.
+| Project sources | Install alongside `qmstrace` 0.4.0 |
+| --- | --- |
+| Markdown only | No plugin needed |
+| Python and pytest | `qmstrace-lang-python` 0.1.0 |
+| C#, Razor and xUnit | `qmstrace-lang-csharp` 0.1.0 |
+| Both languages | Both plugins in the same environment |
+
+Download the selected wheels from their GitHub releases. For a Python project,
+run these commands from the download directory with Python 3.13 and uv available.
+
+```sh
+uv tool install --python 3.13 --with ./qmstrace_lang_python-0.1.0-py3-none-any.whl ./qmstrace-0.4.0-py3-none-any.whl
+qmstrace plugins
+```
+
+Repeat `--with` for each plugin to keep when upgrading. See the
+[installation guide](https://github.com/Lightbridge-KS/qmstrace/blob/v0.4.0/contents/how-to/install.md)
+for the download commands, exact pins and rollback.
+
+### Added
+
+- `qmstrace plugins` and `qmstrace plugins --json` list installed providers and
+  compatibility outside a traced repository, without loading extraction handlers.
+- The public `qmstrace.plugin_api.v1` lets trusted maintainers release extractors
+  independently of the host.
+- Assessment and table JSON identify the host, Python runtime, providers used,
+  extraction API and parser versions. Both formats stay at `/2`.
+
+### Changed
+
+- Existing configurations keep their extractor names, markers and report matching.
+  The host still reads JUnit and TRX reports. The C# plugin owns the tree-sitter
+  dependencies.
+- If a required provider is absent, incompatible or ambiguous, assessment stops.
+  A new starter checks its provider before writing files. This includes the default
+  Python starter. Plugin execution faults identify the provider and exit 3.
+
+### Removed
+
+- Internal imports under `qmstrace.extract.python` and `qmstrace.extract.csharp`,
+  plus the `python_module` and `pytest_tests` compatibility modules. Use the CLI
+  for trace operations and the public plugin API for extractors.
 
 ## [0.3.0] - 2026-10-24
 
@@ -391,7 +411,8 @@ All notable changes to this project are recorded here. The format follows
   with — underscores, lower case, a space — is refused with the ID shape and the next move,
   instead of being accepted and silently matching nothing.
 
-[Unreleased]: https://github.com/Lightbridge-KS/qmstrace/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Lightbridge-KS/qmstrace/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Lightbridge-KS/qmstrace/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Lightbridge-KS/qmstrace/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Lightbridge-KS/qmstrace/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Lightbridge-KS/qmstrace/compare/v0.1.0...v0.1.1
