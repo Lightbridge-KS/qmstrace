@@ -16,6 +16,7 @@ edit_uri = "edit/main/contents/"
 nav = [
   { "Home" = "index.md" },
   { "Tutorials" = [
+    { "Your first thread" = "tutorials/your-first-thread.md" },
     { "A first look" = "tutorials/first-look.md" },
   ] },
   { "How-to guides" = [

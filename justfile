@@ -3,8 +3,9 @@
 default:
     @just --list
 
-# install the project and its development tools
+# install the project and its development tools, and fetch the example projects the manual includes
 sync:
+    git submodule update --init
     uv sync
 
 # run the tests, with the coverage floor

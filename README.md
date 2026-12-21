@@ -50,8 +50,9 @@ Review the generated scan patterns and rules before authoring. `thread ID` follo
 JUnit or TRX report. Informational exits do not assert approval or freshness. The HTML browser is a
 self-contained snapshot with source notices and a keyboard-accessible item list.
 
-**Using qmstrace?** The user manual is at <https://qmstrace.netlify.app/>. What follows is for
-working *on* qmstrace.
+**Using qmstrace?** The user manual is at <https://qmstrace.netlify.app/>, and working example
+projects are in [qmstrace-examples](https://github.com/Lightbridge-KS/qmstrace-examples). What
+follows is for working *on* qmstrace.
 
 ## Where to read
 
@@ -72,7 +73,7 @@ control tests (no npm installation). Python 3.13 is
 fetched by uv.
 
 ```sh
-just sync     # install the workspace and its tools
+just sync     # install the workspace and its tools; fetch the example projects (a submodule)
 just prepare-wheelhouse  # download dependencies for offline installed-wheel checks
 just dry      # the dry gate: format, lint, types, tests, the wheel's package data, the manual
 just manual   # the user manual (contents/), served with live reload

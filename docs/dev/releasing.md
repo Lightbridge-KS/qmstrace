@@ -25,6 +25,9 @@ These release tags do not match the project's `baseline/requirements/<n>` patter
 
 ## Steps
 
+Run `just sync` in each release or development checkout before running the checks below.
+It installs the workspace and fetches the examples submodule required by `just dry`.
+
 1. **Prepare a release PR.** For each selected package, set the release version in
    its manifest and move its changes under `## [X.Y.Z] - YYYY-MM-DD`. Leave
    `## [Unreleased]` empty above it. Update the comparison links and install pins.

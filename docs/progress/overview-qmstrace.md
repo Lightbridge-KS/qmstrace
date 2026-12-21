@@ -1,5 +1,5 @@
 ---
-summary: The host moves to 0.5.0.dev0 with both language plugins at 0.1.0. PR 86 merged. Examples verification and tutorial PR 80 remain open before M13.
+summary: Host 0.5.0.dev0 landed in PR 87. The first tutorial is in review in PR 80. The pinned example passed with the published host and Python plugin. M13a–d target v0.5.0.
 read_when:
   - starting a session in this repo — read this first
   - planning or finishing a milestone, or checking whether slice 1 is done
@@ -26,10 +26,41 @@ read_when:
   `0f686da` found 925 items, 644 links, zero violations, zero gaps and 35
   informational suspects. Remote-tag completeness and historical external
   citations remain unverified.
-- [ ] Re-run [examples verification](https://github.com/Lightbridge-KS/qmstrace-examples/actions/runs/49741349582)
-  with the published host and Python wheels. The previous run stopped at
-  `release not found`. Refresh [tutorial #80](https://github.com/Lightbridge-KS/qmstrace/pull/80)
-  against the release tracker and test the tutorial with the published wheels before merging.
+- [x] [#87](https://github.com/Lightbridge-KS/qmstrace/pull/87) merged at `a319d13`.
+  [All five merge checks](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50826693599)
+  passed, including installed wheels on three platforms and native Windows cross-drive coverage.
+
+### Your first thread
+
+A first-run walkthrough on 2026-12-15 found no path from existing code and tests
+to a complete thread. [PR #80](https://github.com/Lightbridge-KS/qmstrace/pull/80)
+adds that path with Tasks, a small to-do service. The examples live together in
+[one repository](https://github.com/Lightbridge-KS/qmstrace-examples). A spike
+confirmed that namespaced baseline tags can control one example independently
+of its neighbours. The [manual guide](../dev/writing-the-manual.md#fixtures-test-examples-teach)
+explains how the examples and engine check different parts of the tutorial.
+
+- [x] Pin [`01-first-thread`](https://github.com/Lightbridge-KS/qmstrace-examples/tree/4b4e06bfbabada659fc404e1e271a684dd25e659/01-first-thread)
+  at `4b4e06b`. [Examples CI](https://github.com/Lightbridge-KS/qmstrace-examples/actions/runs/49741349582/attempts/2)
+  and local `verify.py` passed with the published host 0.4.0 and Python plugin
+  0.1.0. The replay checked all eight expected outputs. Earlier mutation checks
+  caught a missing title check, storing before validation and a missing `Implements` link.
+- [x] Follow the [tutorial](../../contents/tutorials/your-first-thread.md) separately
+  from a fresh clone with the published wheels. All seven displayed outputs
+  matched, both tests passed and the graph was generated.
+- [ ] Review and merge #80.
+- [ ] `02-csharp` — repeat the thread in C#.
+- [ ] `03-project` — connect a ledger and two product repos.
+- [ ] `04-change-control` — introduce a baseline, a frozen item, a change request and suspects.
+- [ ] Organize the manual around the reader's path through tutorials and recipes.
+
+**Open questions**
+
+- Should the manual follow `main` or the latest release? A release PR can put
+  installation pins on `main` before the wheels are available.
+- First-run findings still to triage include the default subject hidden by
+  `init`, no next move for a repo without requirements, no ledger starter and
+  the number of downloads needed for installation.
 
 ## Landed — 0.4.0 release
 

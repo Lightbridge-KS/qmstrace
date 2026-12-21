@@ -7,7 +7,7 @@
   publish = "site"
   # Build only when something the manual reads has changed (exit 0 skips the build). A first
   # build, where there is no earlier commit to compare with, always runs.
-  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- contents/ zensical.toml netlify.toml tests/cli/golden/ tests/manual/ tests/fixtures/mini/ uv.lock"
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- contents/ zensical.toml netlify.toml tests/cli/golden/ tests/manual/ tests/fixtures/ uv.lock"
 
 [build.environment]
   PYTHON_VERSION = "3.13"

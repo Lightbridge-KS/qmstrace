@@ -6,8 +6,9 @@ The load-bearing claims, each pinned by a test:
 2. Every registered command has a reference page — a command nobody can look up is unfinished.
 3. Every page opens with its title and then a TL;DR, so a reader decides in five lines.
 4. Every page is in the navigation; a page nobody can reach is dead text.
-5. A page includes only files that tests own — goldens and fixtures — and each one exists.
-   What the tool prints is included, never restated.
+5. A page includes only files that tests own — goldens, fixtures and the example projects —
+   and each one exists. What the tool prints is included, never restated. A line that only
+   looks like an include — one a formatter has respaced — fails: it would be shown as text.
 """
 
 import re
@@ -24,8 +25,17 @@ CONTENTS = ROOT / "contents"
 TESTS = ROOT / "tests"
 MANUAL_GOLDEN = TESTS / "manual"
 # Relative to tests/, the base path.
-INCLUDABLE = ("cli/golden/", "manual/", "fixtures/mini/", "fixtures/split/", "fixtures/cases/")
+INCLUDABLE = (
+    "cli/golden/",
+    "manual/",
+    "fixtures/mini/",
+    "fixtures/split/",
+    "fixtures/cases/",
+    "fixtures/examples/",
+)
 SNIPPET = re.compile(r'--8<--\s+"([^"]+)"')
+# Anything that looks like an include, however a formatter has spaced it.
+INCLUDE_LIKE = re.compile(r"--\s*8\s*<\s*--")
 PAGES = sorted(p.relative_to(CONTENTS).as_posix() for p in CONTENTS.rglob("*.md"))
 
 
@@ -83,6 +93,16 @@ def test_a_page_includes_only_files_that_tests_own(page: str) -> None:
     for target in SNIPPET.findall((CONTENTS / page).read_text(encoding="utf-8")):
         assert target.startswith(INCLUDABLE), f"{page} includes {target}, outside {INCLUDABLE}"
         assert (TESTS / target).is_file(), f"{page} includes {target}, which does not exist"
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_include_on_a_page_is_one_the_build_reads(page: str) -> None:
+    for number, line in enumerate((CONTENTS / page).read_text(encoding="utf-8").splitlines(), 1):
+        if INCLUDE_LIKE.search(line):
+            assert SNIPPET.fullmatch(line.strip()), (
+                f"{page}:{number} is not an include the build reads: {line.strip()!r}. "
+                'Fix: write it as --8<-- "path"'
+            )
 
 
 def test_the_copy_example_is_what_the_command_writes(

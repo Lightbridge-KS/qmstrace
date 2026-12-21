@@ -6,6 +6,13 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The tutorial *Your first thread* shows how to link existing code and tests to
+  a requirement and design element, pass the strict check and read the test verdict.
+  It includes files and verified output from
+  [qmstrace-examples](https://github.com/Lightbridge-KS/qmstrace-examples).
+
 ## [0.4.0] - 2026-12-21
 
 **Upgrading from 0.3.0?** Install the host and the language plugins used by the
