@@ -7,6 +7,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+from packaging.version import Version
 from ruamel.yaml import YAML
 
 
@@ -77,12 +78,43 @@ def test_release_guard_requires_an_annotated_tag_and_matching_head(
         ),
     ],
 )
-def test_release_notes_follow_the_selected_manifest(package, prefix, manifest):
+def test_release_notes_follow_the_selected_manifest(
+    package, prefix, manifest, tmp_path, monkeypatch
+):
+    prepare = runpy.run_path("scripts/release_metadata.py")["prepare"]
+    # Keep checking real changelogs whenever a distribution has a release version.
     version = tomllib.loads(Path(manifest).read_text())["project"]["version"]
-    tag = prefix + version
-    prepare = runpy.run_path(str(Path("scripts/release_metadata.py")))["prepare"]
-    actual, stated, notes = prepare(tag)
-    assert (actual, stated) == (package, version)
-    assert notes.strip() and "## [Unreleased]" not in notes
-    with pytest.raises(ValueError):
-        prepare(tag + ".wrong")
+    if Version(version).is_devrelease:
+        with pytest.raises(ValueError, match="manifest release version"):
+            prepare(prefix + version)
+    else:
+        actual, stated, notes = prepare(prefix + version)
+        assert (actual, stated) == (package, version)
+        assert notes.strip() and "## [Unreleased]" not in notes
+
+    # Exercise both paths even while the host and plugins are on different schedules.
+    monkeypatch.chdir(tmp_path)
+    path = Path(manifest)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.with_name("CHANGELOG.md").write_text(
+        "## [Unreleased]\nFuture work\n## [1.2.3.dev0]\nPreview\n## [1.2.3]\nStable notes\n"
+    )
+    path.write_text('[project]\nversion = "1.2.3"\n')
+    assert prepare(prefix + "1.2.3") == (package, "1.2.3", "Stable notes\n")
+    with pytest.raises(ValueError, match="manifest release version"):
+        prepare(prefix + "1.2.4")
+    with pytest.raises(ValueError, match="manifest release version"):
+        prepare(prefix + "1.2.3.dev0")
+    path.write_text('[project]\nversion = "1.2.3.dev0"\n')
+    with pytest.raises(ValueError, match="manifest release version"):
+        prepare(prefix + "1.2.3.dev0")
+
+
+@pytest.mark.parametrize(
+    "current,expected",
+    [("1.2.9", "1.2.10.dev0"), ("1.2.3.dev0", "1.2.3.dev1"), ("1.2.3.dev9", "1.2.3.dev10")],
+)
+def test_wheel_fixture_is_a_newer_development_build(current, expected):
+    successor = runpy.run_path("tests/check_plugin_wheels.py")["successor_version"]
+    assert successor(current) == expected
+    assert Version(expected) > Version(current)

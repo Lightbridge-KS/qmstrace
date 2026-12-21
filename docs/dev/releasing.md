@@ -87,10 +87,11 @@ These release tags do not match the project's `baseline/requirements/<n>` patter
    For coordinated releases, verify the complete set before a maintainer publishes them.
 5. **Move development forward in a separate PR.** After a host release, set the
    next host development version and run `uv lock`. Keep plugin version decisions
-   independent. For `0.5.0.dev0`, include the [two test fixes](../progress/overview-qmstrace.md#after-publication)
-   for release fixtures and wheel versions in that PR. Run `uv lock --check`,
-   `just prepare-wheelhouse`, `just dry` and both strict checks before merging.
-   Only stable releases get a tag or a release metadata preview.
+   independent. Run `uv lock --check`, `just prepare-wheelhouse`, `just dry` and both
+   strict checks before merging. The wheel tests build temporary successors for
+   upgrade checks. Test the development host separately with the published plugin
+   wheels from the installation guide. Only stable releases get a tag or a release
+   metadata preview.
 
 **A patch from `main`.** When everything on `main` since the last release may ship —
 `git log vX.Y.Z..main` lists it — a patch is cut from `main` with the same steps: step 1
