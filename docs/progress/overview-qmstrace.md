@@ -1,5 +1,5 @@
 ---
-summary: Host 0.4.0 and both language plugins 0.1.0 are published at cd3ea59. Next are the development version bump and examples verification. M13a–d target v0.5.0.
+summary: The host moves to 0.5.0.dev0 with both language plugins at 0.1.0. PR 86 merged. Examples verification and tutorial PR 80 remain open before M13.
 read_when:
   - starting a session in this repo — read this first
   - planning or finishing a milestone, or checking whether slice 1 is done
@@ -8,65 +8,51 @@ read_when:
 
 # qmstrace — progress
 
-## Now — 0.4.0 released
+## Now — 0.5.0 development
 
-**2026-12-21.** GitHub lists [qmstrace 0.4.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/v0.4.0)
-as the latest release. [Python 0.1.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/qmstrace-lang-python-v0.1.0)
-and [C# 0.1.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/qmstrace-lang-csharp-v0.1.0)
-ship separately. See the [release runbook](../dev/releasing.md) for the next version.
-
-- [x] Merge [C# extraction](csharp-extractor-plugin.md) in [#77](https://github.com/Lightbridge-KS/qmstrace/pull/77)
-  (`de02a3a`) and [Python extraction](python-extractor-plugin.md) in
-  [#78](https://github.com/Lightbridge-KS/qmstrace/pull/78) (`e327f00`).
-  [#79](https://github.com/Lightbridge-KS/qmstrace/pull/79) corrected release guidance
-  (`69abbee`). [Merge CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/49740829102)
-  passed the dry gate, installed wheels on Linux, macOS and Windows, and the native
-  Windows distinct-drive check.
-- [x] Commit the accepted CR-007 and CR-008 records in `qmstrace-ledger` (`0f686da`).
-  With product `69abbee`, ledger `58f9f6f` produced eight V11 findings. Fresh clones
-  with ledger `0f686da` passed both strict checks with eight readable requests, 922
-  items, 644 links, zero violations, zero gaps and 35 informational suspects. These
-  checks read clean working trees. Remote-tag completeness and historical external
-  citations remain unverified. Suspects still require review.
-- [x] Check all three manifest and lockfile versions. Correct the host migration notes
-  and installation guide. Inspect all three release metadata outputs and wheel names.
-- [x] Verify the candidate on Python 3.13.2. `just dry` passed 1,565 Python tests,
-  four browser tests, 98.27% coverage, both plugin wheel checks and the manual build.
-  Both strict checks reproduced the counts above. All four documented installation
-  options worked in isolation. Upgrading the published 0.3.0 wheel to 0.4.0 with both
-  plugins and rolling back preserved the fixture's seven matrix rows and the JUnit
-  and TRX test identities and verdicts.
-- [x] Merge [#85](https://github.com/Lightbridge-KS/qmstrace/pull/85) at `cd3ea59`.
-  [All five merge checks](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50810777819)
-  passed. The annotated tags [`v0.4.0`](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50811324965),
-  [`qmstrace-lang-python-v0.1.0`](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50811332012)
-  and [`qmstrace-lang-csharp-v0.1.0`](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50811337593)
-  all point to that commit. Each run passed its gates, then failed when checkout
-  replaced the runner's local tag object with the commit.
-- [x] [One-off recovery CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50815999989)
-  (`090a8cd`, separate branch) created three drafts without moving any tag.
-  Each draft's notes matched its changelog. Each downloaded wheel matched its
-  original tag-run artifact byte for byte. All four installation options and the
-  upgrade and rollback checks passed with those wheels.
-- [x] Check out the event commit in the draft job and verify the annotated tag and
-  `HEAD` before building. A disposable clone reproduced all three failures and
-  verified the fix against the same tags. The next release tag will exercise the
-  revised job on GitHub.
-- [x] Verify publication of all three releases. Each public download matched its
-  draft wheel byte for byte. The installation, upgrade and rollback checks also
-  passed with the public downloads.
-
-### After publication
-
-- [ ] Advance the host and lockfile to `0.5.0.dev0` in a separate PR. A disposable bump
-  passed `uv lock` but exposed two assumptions. Exercise stable manifests in
-  `tests/meta/test_plugin_release.py` and handle development versions in
-  `tests/check_plugin_wheels.py`. Preserve the release workflow's stable-tag validation.
-  Recheck compatibility against the published API v1 wheels.
+- [x] Advance the host and lockfile to `0.5.0.dev0`. Both plugin manifests stay at
+  `0.1.0`. The dependency records and published install pins are unchanged.
+- [x] Exercise stable and development manifests for all three tag prefixes.
+  Development tags still fail before writing notes. The offline wheel check
+  upgrades the host to a temporary `0.5.0.dev1` and each plugin to `0.1.1.dev0`.
+- [x] Check the development host with the published API v1 plugins and the
+  published host with locally built plugins. On macOS with Python 3.13.2, the
+  host alone, either plugin and both together passed in isolated environments.
+  With the published plugins, upgrading from `0.4.0` and rolling back preserved
+  seven miniature matrix rows and the JUnit and TRX test identities and verdicts.
+- [x] `uv lock --check`, `just prepare-wheelhouse` and `just dry` passed with
+  1,570 Python tests, four browser tests, 98.25% coverage, both plugin wheel
+  checks and the manual build. Local and ledger strict checks with ledger
+  `0f686da` found 925 items, 644 links, zero violations, zero gaps and 35
+  informational suspects. Remote-tag completeness and historical external
+  citations remain unverified.
 - [ ] Re-run [examples verification](https://github.com/Lightbridge-KS/qmstrace-examples/actions/runs/49741349582)
   with the published host and Python wheels. The previous run stopped at
   `release not found`. Refresh [tutorial #80](https://github.com/Lightbridge-KS/qmstrace/pull/80)
   against the release tracker and test the tutorial with the published wheels before merging.
+
+## Landed — 0.4.0 release
+
+- [x] [C# extraction](csharp-extractor-plugin.md) landed in [#77](https://github.com/Lightbridge-KS/qmstrace/pull/77)
+  and [Python extraction](python-extractor-plugin.md) in [#78](https://github.com/Lightbridge-KS/qmstrace/pull/78).
+  [#79](https://github.com/Lightbridge-KS/qmstrace/pull/79) corrected release guidance.
+  Ledger commit `0f686da` records accepted CR-007 and CR-008.
+- [x] [#85](https://github.com/Lightbridge-KS/qmstrace/pull/85) merged at `cd3ea59`.
+  [Merge CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50810777819) and
+  all five gates on each tag passed. Checkout replaced each runner's local tag
+  object with a commit, blocking all three draft jobs.
+  [Recovery CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50815999989)
+  created drafts from the original artifacts without moving any tag.
+- [x] Published [qmstrace 0.4.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/v0.4.0),
+  [Python 0.1.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/qmstrace-lang-python-v0.1.0)
+  and [C# 0.1.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/qmstrace-lang-csharp-v0.1.0)
+  on 2026-12-21. All three downloads matched their original CI wheels byte for byte.
+  Installation, upgrade from 0.3.0 and rollback passed.
+- [x] [#86](https://github.com/Lightbridge-KS/qmstrace/pull/86) merged at `b264000`.
+  [All five merge jobs](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50820952423)
+  passed. The [draft job](../dev/releasing.md) now checks out the event commit
+  and verifies the annotated tag and `HEAD`. Local replay passed for all three
+  tags. The next release tag will exercise the revised job on GitHub.
 
 ## Next — M13 release tracing for v0.5.0
 

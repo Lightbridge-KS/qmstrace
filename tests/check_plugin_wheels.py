@@ -1,8 +1,8 @@
 """Offline installed-wheel acceptance, run from the repository root after wheelhouse prep.
 
-The environment has no checkout on its import path. A fixture successor of the actual
-C# wheel proves plugin-only replacement; it is not evidence for an older released version.
-Results and exact artifacts/environments are written to dist/compatibility-<platform>.json.
+The environment has no checkout on its import path. Fixture successors exercise
+independent host and plugin upgrades. Released wheels need a separate check.
+Results are written to dist/compatibility-<platform>-<language>.json.
 """
 
 from __future__ import annotations
@@ -17,6 +17,8 @@ import tempfile
 import tomllib
 import zipfile
 from pathlib import Path
+
+from packaging.version import Version
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -34,6 +36,14 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def successor_version(version: str) -> str:
+    """Advance a development build in place or start the next patch after a release."""
+    current = Version(version)
+    if current.dev is not None:
+        return f"{current.base_version}.dev{current.dev + 1}"
+    return f"{current.major}.{current.minor}.{current.micro + 1}.dev0"
+
+
 def main(language):
     package_name = f"qmstrace-lang-{language}"
     package_module = package_name.replace("-", "_")
@@ -42,10 +52,6 @@ def main(language):
     plugin_version = tomllib.loads((ROOT / f"packages/{package_name}/pyproject.toml").read_text())[
         "project"
     ]["version"]
-
-    def successor_version(version):
-        major, minor, patch = version.split(".")
-        return f"{major}.{minor}.{int(patch) + 1}.dev0"
 
     plugin_successor_version = successor_version(plugin_version)
     host_successor_version = successor_version(host_version)
@@ -531,8 +537,8 @@ assert found.items[0].id == 'x.txt'
                 "unchanged-host-plugin-update",
             ],
             "released_matrix": {
-                "oldest-released-compatible-host": "UNVERIFIED: no API v1 host released",
-                "previous-released-plugin": "UNVERIFIED: first plugin release",
+                "oldest-released-compatible-host": "UNVERIFIED: only local builds tested here",
+                "previous-released-plugin": "UNVERIFIED: only local builds tested here",
             },
         }
         (DIST / f"compatibility-{platform.system().lower()}-{language}.json").write_text(
