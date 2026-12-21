@@ -1,6 +1,6 @@
 [project]
 name = "qmstrace"
-version = "0.4.0"
+version = "0.5.0.dev0"
 description = "The trace layer under a quality-management system: state, traceability and audit evidence for a software project's work products."
 authors = [
     { name = "Lightbridge-KS", email = "ki11ip0.s.a.s@gmail.com" }
@@ -33,6 +33,7 @@ dev = [
     "ruff>=0.16.8",
     "types-defusedxml>=0.7.0.20260504",
     "pip>=26.2.2",
+    "ruamel-yaml>=0.19.1,<0.20",
 ]
 docs = [
     "zensical>=0.0.63",

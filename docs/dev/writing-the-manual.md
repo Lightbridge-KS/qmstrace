@@ -91,11 +91,11 @@ places:
   example and judges the exit code only. A change that breaks an example shows before a
   release, without tying this repo's tests to another release's wording.
 
-To change an example: change it in the examples repo, run `python verify.py --regold` there,
-read the diff, and move the submodule here in the pull request that changes the page. The
-pin moves to a new qmstrace release only after that release is published. The first pin, 0.4.0,
-is the one exception: it was set while that release was prepared, and the examples
-repository's own checks wait for its publication.
+Change examples in the examples repo. Update a release pin only after its wheels are
+published. Install the pinned wheels, run `python verify.py --regold` there if the expected
+output changed, and review the diff. Run `python verify.py` to confirm the replay. Update
+the submodule here in the same pull request as the tutorial page. Use the submodule
+commit in both the example link and the checkout command on the page.
 
 ## Build and publish
 

@@ -99,7 +99,7 @@ def test_a_page_includes_only_files_that_tests_own(page: str) -> None:
 def test_every_include_on_a_page_is_one_the_build_reads(page: str) -> None:
     for number, line in enumerate((CONTENTS / page).read_text(encoding="utf-8").splitlines(), 1):
         if INCLUDE_LIKE.search(line):
-            assert SNIPPET.search(line), (
+            assert SNIPPET.fullmatch(line.strip()), (
                 f"{page}:{number} is not an include the build reads: {line.strip()!r}. "
                 'Fix: write it as --8<-- "path"'
             )

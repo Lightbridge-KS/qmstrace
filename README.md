@@ -18,20 +18,24 @@ points at evidence that stays in its home system.
 
 ## Use it
 
-The 0.4.0 host and 0.1.0 Python/C# plugins are prepared as separate release wheels. Installation
-requires human publication of the selected releases.
-After downloading the host and desired plugin wheels from their respective GitHub releases:
+The host includes Markdown extraction. For Python or C#, install the language plugin
+alongside the host in one tool environment. Each package has its own GitHub release.
+
+For a Python project, follow the [download instructions](contents/how-to/install.md)
+after publication. In the folder containing the two wheels, run these commands with uv.
 
 ```sh
-uv tool install --python 3.13 --with ./qmstrace_lang_csharp-0.1.0-py3-none-any.whl ./qmstrace-0.4.0-py3-none-any.whl
+uv tool install --python 3.13 --with ./qmstrace_lang_python-0.1.0-py3-none-any.whl ./qmstrace-0.4.0-py3-none-any.whl
 qmstrace plugins
 ```
 
-Use the Python wheel with `--with` for Python extraction; repeat `--with` for both languages.
-Omit `--with` only for a Markdown-only installation. The C# plugin must be installed into
-the host's environment. See [installation, exact pins and rollback](contents/how-to/install.md)
-and the [CHANGELOG](CHANGELOG.md). Consumer upgrades and release publication are separate
-from repository verification. Preserve local skill edits before refreshing managed guidance.
+Use `--with ./qmstrace_lang_csharp-0.1.0-py3-none-any.whl` for C#.
+For both languages, include both `--with` arguments in the same command.
+See the [migration notes](CHANGELOG.md) and [rollback guide](contents/how-to/install.md).
+
+In a new Python project, initialize the trace configuration and inspect its rules.
+In an empty directory the starter defaults to Python. The initial check and graph
+can contain zero items until the project has trace markers.
 
 ```sh
 qmstrace init --subject service --key SVC

@@ -24,15 +24,22 @@ flowchart RL
 Each arrow is one line that you write, in the file at the arrow's tail.
 
 The finished repo, and every output on this page, is in
-[`01-first-thread`](https://github.com/Lightbridge-KS/qmstrace-examples/tree/main/01-first-thread)
+[`01-first-thread`](https://github.com/Lightbridge-KS/qmstrace-examples/tree/4b4e06bfbabada659fc404e1e271a684dd25e659/01-first-thread)
 of the examples repository. This page includes those files; it does not retype them.
 
 ## Get the starting code
 
+Start in a new, empty directory. Run this block as one command in a POSIX shell.
+It checks out the exact example used on this page and stops if either directory
+already exists. If a step fails, start again in another empty directory.
+
 ``` sh
-git clone https://github.com/Lightbridge-KS/qmstrace-examples.git
-cp -R qmstrace-examples/01-first-thread/start tasks
-cd tasks
+mkdir tasks &&
+mkdir qmstrace-examples &&
+git clone https://github.com/Lightbridge-KS/qmstrace-examples.git qmstrace-examples &&
+git -C qmstrace-examples checkout --detach 4b4e06bfbabada659fc404e1e271a684dd25e659 &&
+cp -R qmstrace-examples/01-first-thread/start/. tasks/ &&
+cd tasks &&
 git init
 ```
 
@@ -55,8 +62,9 @@ qmstrace init --subject tasks --key TASK
 --8<-- "fixtures/examples/01-first-thread/expected/1-init.txt"
 ```
 
-A **subject** is a named body of requirements, and its **key** is the middle part of every ID:
-`REQ-TASK-01`. The run wrote four files:
+A **subject** is a named body of requirements. In this starter, its **key** appears in
+the requirement ID `REQ-TASK-01` and the design ID `DSN-TASK-01`. The module uses its
+file path and the tests use their pytest node IDs. The run wrote four files:
 
 - `qmstrace.toml` — the rules, and where each kind of item is read from. Requirements come
   from `docs/req/*-srs.md`, design elements from `docs/design/*.md`, components from

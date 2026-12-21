@@ -1,5 +1,5 @@
 ---
-summary: The examples repo and the manual's journey are in progress — slice 1, the first example and its tutorial. Python plugin migration preparation is active; CR-008 is accepted; the dry gate and macOS/Linux installed-wheel checks pass, with native Windows candidate verification pending. C# plugin merged in PR 77 with passing platform CI. Host 0.4.0 and language releases remain unpublished.
+summary: Host 0.5.0.dev0 landed in PR 87. The first tutorial is in review in PR 80. The pinned example passed with the published host and Python plugin. M13a–d target v0.5.0.
 read_when:
   - starting a session in this repo — read this first
   - planning or finishing a milestone, or checking whether slice 1 is done
@@ -8,87 +8,98 @@ read_when:
 
 # qmstrace — progress
 
-**Current work, 2026-12-15:** [the examples and the manual's journey](#in-progress--the-examples-and-the-manuals-journey)
-— slice 1 is in review. Host 0.4.0 and the plugin releases are still unpublished.
+## Now — 0.5.0 development
 
-**Current work, 2026-11-02:** [Python extractor plugin](python-extractor-plugin.md) —
-implementation is under accepted CR-008. The dry gate passes 1,565 tests, and macOS/Linux
-package checks pass. Duplicate declarations retain host V01 findings; native Windows candidate
-verification remains pending. [C# extraction](csharp-extractor-plugin.md) merged in PR 77 at
-`de02a3a`; Linux/macOS/Windows installed-wheel and native Windows distinct-drive CI passed.
-Host 0.4.0 and plugin releases remain unpublished. Historical release sections follow.
+- [x] Advance the host and lockfile to `0.5.0.dev0`. Both plugin manifests stay at
+  `0.1.0`. The dependency records and published install pins are unchanged.
+- [x] Exercise stable and development manifests for all three tag prefixes.
+  Development tags still fail before writing notes. The offline wheel check
+  upgrades the host to a temporary `0.5.0.dev1` and each plugin to `0.1.1.dev0`.
+- [x] Check the development host with the published API v1 plugins and the
+  published host with locally built plugins. On macOS with Python 3.13.2, the
+  host alone, either plugin and both together passed in isolated environments.
+  With the published plugins, upgrading from `0.4.0` and rolling back preserved
+  seven miniature matrix rows and the JUnit and TRX test identities and verdicts.
+- [x] `uv lock --check`, `just prepare-wheelhouse` and `just dry` passed with
+  1,570 Python tests, four browser tests, 98.25% coverage, both plugin wheel
+  checks and the manual build. Local and ledger strict checks with ledger
+  `0f686da` found 925 items, 644 links, zero violations, zero gaps and 35
+  informational suspects. Remote-tag completeness and historical external
+  citations remain unverified.
+- [x] [#87](https://github.com/Lightbridge-KS/qmstrace/pull/87) merged at `a319d13`.
+  [All five merge checks](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50826693599)
+  passed, including installed wheels on three platforms and native Windows cross-drive coverage.
 
-**Updated 2026-10-24 · Release 0.3.0 published. Slice 1, the product-repo half: landed. M10, the project-wide check:
-landed. [Package refactors](#landed--package-refactors) and [M12 · the C#
-capability](#landed--m12--the-c-capability): landed.** Now: [post-release development version](#in-progress--040-development-version),
-alongside [real-world use](#now--real-world-use) in the layout of ADR-0001.
-[#49 · tables as data](#landed--49--tables-as-data)
-landed; the authoring-integrity fix for #25 and #26 merged as PR #67. Issue #57 merged as PR #68 (`03d0719`). Workspace maps merged as PR #69 (`8223d32`).
-PR #70 merged (`48e5ba1`), terminal/JSON output merged as PR #71 (`5453de2`), and the
-release refresh merged as PR #72 (`e093903`). The rebuilt `v0.2.0` release was published
-at that verified merge commit. PR #73 (`bebf1f1`) advances `main` to `0.3.0.dev0`; M11 · mentions
-remains later. Commit hashes locate work. Verification claims refer to checks
-that were actually run.
+### Your first thread
 
-## In progress — the examples and the manual's journey
+A first-run walkthrough on 2026-12-15 found no path from existing code and tests
+to a complete thread. [PR #80](https://github.com/Lightbridge-KS/qmstrace/pull/80)
+adds that path with Tasks, a small to-do service. The examples live together in
+[one repository](https://github.com/Lightbridge-KS/qmstrace-examples). A spike
+confirmed that namespaced baseline tags can control one example independently
+of its neighbours. The [manual guide](../dev/writing-the-manual.md#fixtures-test-examples-teach)
+explains how the examples and engine check different parts of the tutorial.
 
-**The finding.** A first-run walk in an empty repo, 2026-12-15: the manual is strong on
-reference and weak on the newcomer's path. Its one tutorial ran `status` on a test fixture
-inside a clone of the engine; no page took a repo to one complete thread; after `init`,
-nothing showed what a requirement looks like.
+- [x] Pin [`01-first-thread`](https://github.com/Lightbridge-KS/qmstrace-examples/tree/4b4e06bfbabada659fc404e1e271a684dd25e659/01-first-thread)
+  at `4b4e06b`. [Examples CI](https://github.com/Lightbridge-KS/qmstrace-examples/actions/runs/49741349582/attempts/2)
+  and local `verify.py` passed with the published host 0.4.0 and Python plugin
+  0.1.0. The replay checked all eight expected outputs. Earlier mutation checks
+  caught a missing title check, storing before validation and a missing `Implements` link.
+- [x] Follow the [tutorial](../../contents/tutorials/your-first-thread.md) separately
+  from a fresh clone with the published wheels. All seven displayed outputs
+  matched, both tests passed and the graph was generated.
+- [ ] Review and merge #80.
+- [ ] `02-csharp` — repeat the thread in C#.
+- [ ] `03-project` — connect a ledger and two product repos.
+- [ ] `04-change-control` — introduce a baseline, a frozen item, a change request and suspects.
+- [ ] Organize the manual around the reader's path through tutorials and recipes.
 
-**The decisions.**
-- *Fixtures test; examples teach.* The example projects live in a public repository of their
-  own, [qmstrace-examples](https://github.com/Lightbridge-KS/qmstrace-examples), one product
-  (Tasks, a to-do service) told in four steps. Rejected: teaching from `tests/fixtures/`,
-  whose projects exist to trigger findings.
-- *One repository of folders*, not one repository per example repo. A spike showed that a
-  namespaced baseline tag freezes one example's items and leaves its neighbour's alone, and
-  that the change guard (V10) fires inside a folder.
-- *The examples check their own output* against a published release named in `pins.toml`;
-  this repo reads them as a submodule at `tests/fixtures/examples/` and gates them by exit
-  code only. How: [writing the manual](../dev/writing-the-manual.md#fixtures-test-examples-teach).
+**Open questions**
 
-- [ ] **Slice 1** — the examples repository, `01-first-thread`, and the tutorial *Your first
-  thread* that replays it.
-  - [x] The examples repository: `01-first-thread` (`start/`, `finished/`, `expected/`),
-    `verify.py`, `pins.toml`. Verified against a 0.4.0 checkout: the replay passes; three
-    mutations in a disposable copy are caught (no title check, store before check, no
-    `Implements:` line).
-  - [x] The submodule, `tests/meta/test_examples.py`, the tutorial page.
-  - [ ] The examples repository's own CI passes. It installs the pinned release, so it waits
-    for 0.4.0 and the Python plugin 0.1.0 to be published.
-  - [ ] The tutorial followed by hand with the published release installed.
-- [ ] `02-csharp` — the same thread in C#.
-- [ ] `03-project` — a ledger and two product repos.
-- [ ] `04-change-control` — a baseline, a frozen item, a change request, suspects.
-- [ ] The manual's shape follows the reader's path: start here, a guide, recipes; reference
-  and explanation as they are.
+- Should the manual follow `main` or the latest release? A release PR can put
+  installation pins on `main` before the wheels are available.
+- First-run findings still to triage include the default subject hidden by
+  `init`, no next move for a repo without requirements, no ledger starter and
+  the number of downloads needed for installation.
 
-**Open questions.**
-- Does the published manual build from `main` or from the latest release? Today it builds
-  from `main`, so between a version's preparation and its publication the install page
-  names wheels that cannot be downloaded.
-- First-run findings, not yet filed as issues: `init` names the subject `product`/`PROD`
-  without printing it; a repo with no requirement gets no next move; no command starts a
-  ledger; installing takes three downloads.
+## Landed — 0.4.0 release
 
-## In progress — 0.4.0 development version
+- [x] [C# extraction](csharp-extractor-plugin.md) landed in [#77](https://github.com/Lightbridge-KS/qmstrace/pull/77)
+  and [Python extraction](python-extractor-plugin.md) in [#78](https://github.com/Lightbridge-KS/qmstrace/pull/78).
+  [#79](https://github.com/Lightbridge-KS/qmstrace/pull/79) corrected release guidance.
+  Ledger commit `0f686da` records accepted CR-007 and CR-008.
+- [x] [#85](https://github.com/Lightbridge-KS/qmstrace/pull/85) merged at `cd3ea59`.
+  [Merge CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50810777819) and
+  all five gates on each tag passed. Checkout replaced each runner's local tag
+  object with a commit, blocking all three draft jobs.
+  [Recovery CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50815999989)
+  created drafts from the original artifacts without moving any tag.
+- [x] Published [qmstrace 0.4.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/v0.4.0),
+  [Python 0.1.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/qmstrace-lang-python-v0.1.0)
+  and [C# 0.1.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/qmstrace-lang-csharp-v0.1.0)
+  on 2026-12-21. All three downloads matched their original CI wheels byte for byte.
+  Installation, upgrade from 0.3.0 and rollback passed.
+- [x] [#86](https://github.com/Lightbridge-KS/qmstrace/pull/86) merged at `b264000`.
+  [All five merge jobs](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50820952423)
+  passed. The [draft job](../dev/releasing.md) now checks out the event commit
+  and verifies the annotated tag and `HEAD`. Local replay passed for all three
+  tags. The next release tag will exercise the revised job on GitHub.
 
-The [published v0.3.0 release](https://github.com/Lightbridge-KS/qmstrace/releases/tag/v0.3.0)
-remains pinned to `a276e6e`. Branch `codex/post-release-0.3.0` carries the release execution,
-editorial and publication reconciliation and changes only qmstrace's manifest/lock version
-to `0.4.0.dev0`. No engine behavior, dependency, published asset or current installation pin
-is changed. Consumer upgrades and migration remain separate.
+## Next — M13 release tracing for v0.5.0
 
-- [x] Verify publication and unchanged annotated tag/asset identity; reconcile the tracker
-  and linked design/acceptance status.
-- [x] Set the next development version and regenerate the lockfile without dependency churn.
-- [x] Run `just dry`, both strict trace gates and isolated installed-wheel/version checks;
-  inspect the diff against the release and record measured results.
-- [ ] Review/merge the draft PR after hosted dry/Windows/preview checks pass; require green
-  merge-commit CI before post-merge cleanup.
+Start with the first two slices on a disposable test bed. Review controlled
+requirements before implementation. Each slice gets its own review.
 
+- [ ] **M13a** [#81](https://github.com/Lightbridge-KS/qmstrace/issues/81) — import the ledger and every member at explicit pins and reproduce the trace lock.
+- [ ] **M13b** [#82](https://github.com/Lightbridge-KS/qmstrace/issues/82) — find releases by product tag, query one and compare two.
+- [ ] **M13c** [#83](https://github.com/Lightbridge-KS/qmstrace/issues/83) — bind run evidence to tested commits and emit a release-specific matrix.
+- [ ] **M13d** [#84](https://github.com/Lightbridge-KS/qmstrace/issues/84) — inspect and compare releases in an offline browser.
+
+## Landed — 0.4.0 development version
+
+[PR #76](https://github.com/Lightbridge-KS/qmstrace/pull/76) merged at `c6b40d9`.
+[Merge CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/40100045519) passed.
+The development bump preserved the published `v0.3.0` release at `a276e6e`.
 
 **Verified 2026-10-24:** `just dry` passed **1,524 Python tests, 4 browser tests and
 98.35% coverage**, formatting, lint, strict mypy, all 37 isolated wheel import orders
@@ -103,8 +114,7 @@ offline-installed wheel outside the source checkout reports `qmstrace 0.4.0.dev0
 version/import origin, eager help/version, JSON usage errors and v1 paths/rules with CLI `/2`
 pass. Its temporary environment and fixtures were removed. Runtime source, tests, current
 install pins, published changelog, workflows, trace configuration and frozen SRS bytes are
-unchanged. The published tag, notes and wheel are preserved. Review/merge and consumer
-upgrades remain separate.
+unchanged. The published tag, notes and wheel are preserved. Consumer upgrades remain separate.
 
 ## Landed — 0.3.0 release
 
@@ -965,7 +975,7 @@ schema/member-identity migration remain outside this release-preparation scope.
 
 M10 supports this layout through `ledger check`, `ledger thread` and `ledger impact` over
 working trees. The ADR's failed checks describe the pre-M10 probe, not the current engine.
-Pinned imports and historical cross-repo edit comparisons remain deferred.
+Pinned imports and historical comparisons are [planned for M13](#next--m13-release-tracing-for-v050).
 
 **Next onboarding steps:**
 
@@ -1382,19 +1392,17 @@ the stand-in's defects returns ([scenario catalogue](../tests/scenario-catalogue
   - Persistence: the AST digest format, derived-ID renames, an accepted-request index. See the
     [PRD open questions](../req/qmstrace-prd.md#open-questions) and D7/D9.
 - **After M10:**
-  - pins: `ledger import NAME@PIN`, the trace lock, and the edit state of cross-repo
-    dependants;
-  - `ledger status`, `ledger results` and `ledger graph`;
+  - cross-repo suspect edit state where the governing baseline lacks a paired sibling pin
+  - `ledger status` and standalone `ledger results`
   - a product repo's CI checking out the ledger beside it;
   - moving documents that are already baselined from one repo to another;
   - the remaining "judged at the ledger's import" phrases;
   - moving qmstrace's own SRS into `qmstrace-ledger` (open in ADR-0001).
 - **E5:** an audit demo, once the engine has a ledger.
 - **Later:**
-  - Output: machine-readable output; a conformance view.
+  - A conformance view.
   - Suspects and evidence: clearing a suspect by recorded review; collectors.
-  - Browser: a project-wide browser at pins; the
-    [browser extensions](../design/trace-browser.md#evidence-and-scope).
+  - [Browser extensions beyond the release comparison](../design/trace-browser.md#evidence-and-scope).
   - Other: a second profile; E2 option C; validating the commit references in this tracker.
 - **`VISION.md`:** waits until use supports durable invariants.
 

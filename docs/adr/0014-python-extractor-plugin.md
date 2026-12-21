@@ -6,7 +6,7 @@ read_when:
 
 # ADR-0014 — Explicitly installed Python extraction
 
-- **Status:** accepted 2026-11-02; implemented; local gates pass, native Windows candidate verification pending
+- **Status** — accepted 2026-11-02 and implemented in PR 78. See the [verification record](../progress/python-extractor-plugin.md).
 - **Decided by:** developer-manager through the accepted plan and CR-008
 - **Amends:** ADR-0013's bundled-Python boundary and the blueprint's Python compatibility facades
 - **Change control:** accepted CR-008, requirements 02 and 12

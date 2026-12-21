@@ -1,5 +1,5 @@
 ---
-summary: Python plugin migration implemented under accepted CR-008. Full dry gate passes 1565 tests; macOS/Linux independent wheels and both strict trace gates pass. Native Windows candidate evidence and historical released combinations remain unverified.
+summary: Python plugin merged in PR 78 at e327f00. Installed-wheel CI passed on Linux, macOS and Windows, including the separate Windows distinct-drive gate. Publication remains pending.
 read_when:
   - implementing or reviewing the Python extractor plugin migration
   - checking change-control, compatibility evidence or remaining work
@@ -10,14 +10,16 @@ read_when:
 Parent: [overview](overview-qmstrace.md). Predecessor:
 [C# plugin](csharp-extractor-plugin.md). Existing mechanism:
 [extensibility architecture](../design/extensibility-architecture.md).
-Change request: [draft CR-008](python-plugin-change-request.md).
+Change request: [CR-008 proposal](python-plugin-change-request.md).
 
 ## Now
 
-CR-008 was accepted and recorded in the ledger on 2026-11-02. The Python workspace
-package, provider-aware setup and release preparation are implemented. Nothing is committed
-or published. The full local dry gate and macOS/Linux installed-wheel checks pass.
-Native Windows acceptance for this candidate remains pending.
+[PR #78](https://github.com/Lightbridge-KS/qmstrace/pull/78) merged at `e327f00`.
+[Merge CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/41471259804) passed the
+dry gate, installed wheels on Linux, macOS and Windows, and the separate native Windows
+distinct-drive check. This supersedes the local Windows limitation recorded below.
+CR-008 was accepted on 2026-11-02 and committed with CR-007 at ledger `0f686da`.
+The [overview](overview-qmstrace.md) tracks release verification and publication.
 
 The project manager explicitly accepted the duplicate-declaration compatibility correction:
 API v1 preserves duplicate item IDs and locations for host V01 validation. This is a validation
@@ -77,7 +79,7 @@ and plugin inspection work; missing Python refuses without writes or reduced evi
 - [x] Verify parameterized JUnit identities/verdicts and current/sibling/tagged scans with one catalog.
 - [x] Verify missing historical capability refuses instead of reducing evidence.
 - [x] Replace Python alone against an identical host wheel; replace a compatible host with both plugins unchanged.
-- [ ] Run Linux/macOS/Windows installed-wheel matrix and retain native Windows distinct-drive acceptance.
+- [x] Run Linux/macOS/Windows installed-wheel matrix and retain native Windows distinct-drive acceptance.
 - [x] Record runtime/dependency versions and artifact hashes; Python 3.13 is the baseline, not a cross-minor digest promise.
 - [x] Run complete dry gate, browser/manual checks, both strict trace gates, report matching and disposable mutations.
 
@@ -166,12 +168,11 @@ lost pytest report identity (two). Working source was never mutated. Generated r
 
 ## Remaining acceptance and evidence limits
 
-- Native Windows installed-wheel and distinct-drive checks must pass for this candidate;
-  C# PR 77's earlier result does not establish this migration's acceptance.
+- The candidate passed native Windows gates in PR 78 merge CI.
 - Historical released API-v1 combinations remain unavailable. Fixture successors prove the
   mechanism only. Runtime versions are recorded; cross-minor digest equality is not claimed.
 - The 35 suspects require review. Counts changed with source-path moves and removed legacy
   tests; no review or clearance is inferred. Reachable local tags and working-tree evidence
   do not verify remote-tag completeness, historical external citations or report freshness.
 - Automated browser tests and manual compilation do not establish human manual acceptance.
-- Release workflow execution, commits, publication and consumer upgrades remain separate.
+- Release workflow execution, publication and consumer upgrades remain separate.

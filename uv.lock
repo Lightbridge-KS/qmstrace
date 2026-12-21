@@ -626,7 +626,7 @@ wheels = [
 
 [[package]]
 name = "qmstrace"
-version = "0.4.0"
+version = "0.5.0.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "defusedxml" },
@@ -644,6 +644,7 @@ dev = [
     { name = "pytest-cov" },
     { name = "qmstrace-lang-csharp" },
     { name = "qmstrace-lang-python" },
+    { name = "ruamel-yaml" },
     { name = "ruff" },
     { name = "types-defusedxml" },
 ]
@@ -668,6 +669,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "qmstrace-lang-csharp", editable = "packages/qmstrace-lang-csharp" },
     { name = "qmstrace-lang-python", editable = "packages/qmstrace-lang-python" },
+    { name = "ruamel-yaml", specifier = ">=0.19.1,<0.20" },
     { name = "ruff", specifier = ">=0.16.8" },
     { name = "types-defusedxml", specifier = ">=0.7.0.20260504" },
 ]
