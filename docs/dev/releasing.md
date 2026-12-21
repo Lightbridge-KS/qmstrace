@@ -79,9 +79,12 @@ These release tags do not match the project's `baseline/requirements/<n>` patter
     ```
 
 4. **Review the drafts.** The [release workflow](../../.github/workflows/release.yml)
-   runs CI for each tag and drafts one release per distribution. Check the commit,
-   notes and attached wheel for each draft. For coordinated releases, verify the
-   complete set before a maintainer publishes them.
+   runs CI for each tag and drafts one release per distribution. The draft job checks
+   out the event commit with full history. Checking out the event tag directly can
+   replace the runner's local tag object with a commit. Before building, the job
+   verifies that the tag is annotated and that both its target and `HEAD` match
+   the event commit. Check the commit, notes and attached wheel for each draft.
+   For coordinated releases, verify the complete set before a maintainer publishes them.
 5. **Move development forward in a separate PR.** After a host release, set the
    next host development version and run `uv lock`. Keep plugin version decisions
    independent. For `0.5.0.dev0`, include the [two test fixes](../progress/overview-qmstrace.md#after-publication)
@@ -95,9 +98,17 @@ sets `X.Y.Z+1` over the `.dev0` version, and step 5 sets that `.dev0` version ba
 `main` also holds work that must not ship yet, a patch needs a branch from the tag instead;
 that path is not set up.
 
-If the workflow fails, identify which distribution failed. Retry a transient failure
-on the same tag. If the source needs a fix, follow the refresh procedure below.
-A published release's tag is never moved.
+If the workflow fails, identify which distribution failed. For a tag check failure,
+substitute the exact tag for `TAG` and run `git ls-remote --tags origin 'refs/tags/TAG' 'refs/tags/TAG^{}'`.
+Expect two rows for an annotated release tag. The first names the tag object and the
+`^{}` row must match the verified merge commit. If either check fails, stop and
+investigate. If both match, inspect the checkout logs before retrying. A runner's
+local ref can differ from the remote tag. Rerunning an old workflow uses its original
+revision, so a later workflow fix on `main` will not repair that run.
+
+Retry a transient failure on the same tag after checking for an existing draft.
+If the source needs a fix, follow the refresh procedure below. A published release's
+tag is never moved.
 
 **Refreshing an unpublished candidate.** Additional merged work needs a release-refresh PR
 that updates the version's existing CHANGELOG section and repeats candidate verification.

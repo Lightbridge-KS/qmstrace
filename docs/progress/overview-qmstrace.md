@@ -1,5 +1,5 @@
 ---
-summary: PRs 76–79 merged. CR-007 and CR-008 committed in the ledger. Host 0.4.0 and both language plugins 0.1.0 await release. M13a–d target v0.5.0.
+summary: PR 85 merged. CI recovered the host 0.4.0 and both language plugin 0.1.0 drafts at cd3ea59. Human review and publication remain. M13a–d target v0.5.0.
 read_when:
   - starting a session in this repo — read this first
   - planning or finishing a milestone, or checking whether slice 1 is done
@@ -8,12 +8,11 @@ read_when:
 
 # qmstrace — progress
 
-## Now — 0.4.0 release preparation
+## Now — 0.4.0 draft review
 
 **2026-12-21.** [v0.3.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/v0.3.0)
-is the latest published host. The 0.4.0 host and the two 0.1.0 plugins each have a
-manifest, changelog and wheel. The [release runbook](../dev/releasing.md) describes
-the separate tags and drafts.
+is the latest published host. The 0.4.0 host and both 0.1.0 plugins have separate
+drafts. Follow the [release runbook](../dev/releasing.md) for publication.
 
 - [x] Merge [C# extraction](csharp-extractor-plugin.md) in [#77](https://github.com/Lightbridge-KS/qmstrace/pull/77)
   (`de02a3a`) and [Python extraction](python-extractor-plugin.md) in
@@ -36,10 +35,23 @@ the separate tags and drafts.
   options worked in isolation. Upgrading the published 0.3.0 wheel to 0.4.0 with both
   plugins and rolling back preserved the fixture's seven matrix rows and the JUnit
   and TRX test identities and verdicts.
-- [ ] Review and merge the release PR. Verify hosted CI on the exact merge commit.
-- [ ] Push annotated tags `v0.4.0`, `qmstrace-lang-python-v0.1.0` and
-  `qmstrace-lang-csharp-v0.1.0` at that verified commit. Inspect the three CI drafts
-  and their wheels before human publication.
+- [x] Merge [#85](https://github.com/Lightbridge-KS/qmstrace/pull/85) at `cd3ea59`.
+  [All five merge checks](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50810777819)
+  passed. The annotated tags [`v0.4.0`](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50811324965),
+  [`qmstrace-lang-python-v0.1.0`](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50811332012)
+  and [`qmstrace-lang-csharp-v0.1.0`](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50811337593)
+  all point to that commit. Each run passed its gates, then failed when checkout
+  replaced the runner's local tag object with the commit.
+- [x] [One-off recovery CI](https://github.com/Lightbridge-KS/qmstrace/actions/runs/50815999989)
+  (`090a8cd`, separate branch) created three drafts without moving any tag.
+  Each draft's notes matched its changelog. Each downloaded wheel matched its
+  original tag-run artifact byte for byte. All four installation options and the
+  upgrade and rollback checks passed with those wheels.
+- [x] Check out the event commit in the draft job and verify the annotated tag and
+  `HEAD` before building. A disposable clone reproduced all three failures and
+  verified the fix against the same tags. The next release tag will exercise the
+  revised job on GitHub.
+- [ ] Maintainer review and publication of all three drafts.
 
 ### After publication
 
