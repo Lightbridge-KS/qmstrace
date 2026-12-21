@@ -1,5 +1,5 @@
 ---
-summary: PR 85 merged. CI recovered the host 0.4.0 and both language plugin 0.1.0 drafts at cd3ea59. Human review and publication remain. M13a–d target v0.5.0.
+summary: Host 0.4.0 and both language plugins 0.1.0 are published at cd3ea59. Next are the development version bump and examples verification. M13a–d target v0.5.0.
 read_when:
   - starting a session in this repo — read this first
   - planning or finishing a milestone, or checking whether slice 1 is done
@@ -8,11 +8,12 @@ read_when:
 
 # qmstrace — progress
 
-## Now — 0.4.0 draft review
+## Now — 0.4.0 released
 
-**2026-12-21.** [v0.3.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/v0.3.0)
-is the latest published host. The 0.4.0 host and both 0.1.0 plugins have separate
-drafts. Follow the [release runbook](../dev/releasing.md) for publication.
+**2026-12-21.** GitHub lists [qmstrace 0.4.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/v0.4.0)
+as the latest release. [Python 0.1.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/qmstrace-lang-python-v0.1.0)
+and [C# 0.1.0](https://github.com/Lightbridge-KS/qmstrace/releases/tag/qmstrace-lang-csharp-v0.1.0)
+ship separately. See the [release runbook](../dev/releasing.md) for the next version.
 
 - [x] Merge [C# extraction](csharp-extractor-plugin.md) in [#77](https://github.com/Lightbridge-KS/qmstrace/pull/77)
   (`de02a3a`) and [Python extraction](python-extractor-plugin.md) in
@@ -51,7 +52,9 @@ drafts. Follow the [release runbook](../dev/releasing.md) for publication.
   `HEAD` before building. A disposable clone reproduced all three failures and
   verified the fix against the same tags. The next release tag will exercise the
   revised job on GitHub.
-- [ ] Maintainer review and publication of all three drafts.
+- [x] Verify publication of all three releases. Each public download matched its
+  draft wheel byte for byte. The installation, upgrade and rollback checks also
+  passed with the public downloads.
 
 ### After publication
 
