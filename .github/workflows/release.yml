@@ -19,14 +19,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Checking out the event tag can fetch a commit directly into refs/tags/*.
+          # Check out the SHA so the full fetch preserves the annotated tag object.
+          ref: ${{ github.sha }}
           fetch-depth: 0
+      - name: Verify the annotated tag and checkout against the event commit
+        id: verify-tag
+        shell: sh
+        run: |
+          if [ "$(git cat-file -t "$GITHUB_REF")" != tag ]; then
+            echo "Expected an annotated tag at $GITHUB_REF" >&2
+            exit 1
+          fi
+          if [ "$(git rev-parse "$GITHUB_REF^{commit}")" != "$GITHUB_SHA" ]; then
+            echo "$GITHUB_REF does not point to event commit $GITHUB_SHA" >&2
+            exit 1
+          fi
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "Checkout differs from event commit $GITHUB_SHA" >&2
+            exit 1
+          fi
       - uses: astral-sh/setup-uv@v6
       - name: Install locked verification tools
         run: uv sync --locked
-      - name: Check annotated tag and selected manifest; prepare package notes
+      - name: Check selected manifest and prepare package notes
         id: release
         run: |
-          test "$(git cat-file -t "$GITHUB_REF_NAME")" = tag
           uv run python scripts/release_metadata.py "$GITHUB_REF_NAME" --notes notes.md --output metadata.txt
           cat metadata.txt >> "$GITHUB_OUTPUT"
       - name: Build selected distribution without workspace overrides
